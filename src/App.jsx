@@ -475,11 +475,19 @@ export default function App() {
 
             <span>
               <b>
-                Abhishek<span>.</span>
+                Abhishek Rawat<span>.</span>
               </b>
               <small>DATA ANALYST</small>
             </span>
           </a>
+
+          <button
+            className="mobile-theme-toggle"
+            onClick={() => setDark(!dark)}
+            aria-label="Toggle theme"
+          >
+            {dark ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
 
           <button
             className="mobile-menu"
