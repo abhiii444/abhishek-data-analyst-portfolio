@@ -210,19 +210,46 @@ const experience = [
 
 const certifications = [
   {
+    name: "Advanced Data Science",
+    provider: "NIDAS · India's Most Recommended Data Science & Analytics Institute",
+    year: "2026",
+    image: "/certificates/nidas.jpg",
+    url: "/certificates/nidas-advanced-data-science.pdf",
+  },
+  {
+    name: "Introduction to Data for Decision Makers Job Simulation",
+    provider: "BCG X · Forage",
+    year: "2026",
+    image: "/certificates/bcg.jpg",
+    url: "https://www.theforage.com/completion-certificates/32A6DqtsbF7LbKdcq/NkaC7knWtjSbi6aYv_32A6DqtsbF7LbKdcq_695e0d2ac7c98e10445ab063_1770732672443_completion_certificate.pdf",
+  },
+  {
+    name: "AI in Action Job Simulation",
+    provider: "Forage",
+    year: "2026",
+    image: "/certificates/ai-in-action.jpg",
+    url: "https://www.theforage.com/completion-certificates/ifobHAoMjQs9s6bKS/MyXvBcppsW2FkNYCX_ifobHAoMjQs9s6bKS_695e0d2ac7c98e10445ab063_1770651696917_completion_certificate.pdf",
+  },
+  {
     name: "Data Analytics Job Simulation",
-    provider: "Deloitte Australia",
-    year: "2025",
+    provider: "Deloitte Australia · Forage",
+    year: "2026",
+    image: "/certificates/deloitte.jpg",
+    url: "https://www.theforage.com/completion-certificates/9PBTqmSxAf6zZTseP/io9DzWKe3PTsiS6GG_9PBTqmSxAf6zZTseP_695e0d2ac7c98e10445ab063_1768303692420_completion_certificate.pdf",
   },
   {
     name: "Data Visualisation: Empowering Business with Effective Insights",
-    provider: "Tata",
-    year: "2025",
+    provider: "Tata · Forage",
+    year: "2026",
+    image: "/certificates/tata.jpg",
+    url: "https://www.theforage.com/completion-certificates/BotenCEjm3LFxtq9A/EregFenDKXDDeTGR2_BotenCEjm3LFxtq9A_695e0d2ac7c98e10445ab063_1768065591244_completion_certificate.pdf",
   },
   {
     name: "Data Analytics Job Simulation",
-    provider: "Quantium",
-    year: "2025",
+    provider: "Quantium · Forage",
+    year: "2026",
+    image: "/certificates/quantium.jpg",
+    url: "https://www.theforage.com/completion-certificates/SKZxezskWgmFjRvj9/Pchc5rEGyCeozqY5Z_SKZxezskWgmFjRvj9_695e0d2ac7c98e10445ab063_1767891458186_completion_certificate.pdf",
   },
 ];
 
@@ -345,7 +372,7 @@ function PortfolioChat() {
       return "You can download Abhishek's resume using the Download Resume button in the hero section.";
     }
     if (/(certification|certificate|deloitte|quantium|tata)/.test(q)) {
-      return "The portfolio lists job simulations from Deloitte Australia and Quantium, plus Tata's Data Visualisation: Empowering Business with Effective Insights.";
+      return "The portfolio lists Advanced Data Science from NIDAS, BCG X, AI in Action, Deloitte Australia, Tata Data Visualisation and Quantium job simulations.";
     }
     return "I can help with Abhishek's skills, projects, work experience, education, certifications, resume and contact details. Try one of the quick questions below.";
   }
@@ -446,6 +473,19 @@ export default function App() {
     "Certifications",
     "Contact",
   ];
+
+  function scrollCertificates(direction) {
+    const viewport = document.getElementById("certification-viewport");
+    const grid = viewport?.querySelector(".certification-grid");
+    const card = grid?.querySelector(".certification-card");
+    if (!viewport || !grid || !card) return;
+
+    const gap = parseFloat(window.getComputedStyle(grid).columnGap) || 0;
+    viewport.scrollBy({
+      left: direction * (card.getBoundingClientRect().width + gap),
+      behavior: "smooth",
+    });
+  }
 
   function handleContact(e) {
     e.preventDefault();
@@ -892,35 +932,59 @@ export default function App() {
             title="Certifications"
           />
 
-          <div className="certification-grid">
-            {certifications.map((cert, index) => (
-              <motion.article
-                className="certification-card"
-                key={cert.provider}
-                initial={{ opacity: 0, y: 32, scale: 0.98 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{
-                  duration: 0.65,
-                  delay: index * 0.12,
-                  ease: [0.22, 1, 0.36, 1]
-                }}
-                whileHover={{ y: -6, transition: { duration: 0.25 } }}
-              >
-                <div className="cert-image">
-                  <Award size={45} />
-                  <span>{cert.year}</span>
-                </div>
+          <div className="certification-carousel">
+            <button
+              type="button"
+              className="certification-arrow certification-arrow-left"
+              onClick={() => scrollCertificates(-1)}
+              aria-label="Previous certificates"
+            >
+              <ArrowRight className="arrow-back" />
+            </button>
 
-                <div className="cert-content">
-                  <h3>{cert.name}</h3>
-                  <p><Award size={15} /> {cert.provider}</p>
-                </div>
-              </motion.article>
-            ))}
+            <div className="certification-viewport" id="certification-viewport">
+              <div className="certification-grid">
+                {certifications.map((cert, index) => (
+                  <motion.article
+                    className="certification-card"
+                    key={cert.provider + cert.name}
+                    initial={{ opacity: 0, y: 32, scale: 0.98 }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{
+                      duration: 0.65,
+                      delay: index * 0.08,
+                      ease: [0.22, 1, 0.36, 1]
+                    }}
+                    whileHover={{ y: -6, transition: { duration: 0.25 } }}
+                  >
+                    <a className="cert-image" href={cert.url} target="_blank" rel="noreferrer" aria-label={`Open ${cert.name} certificate`}>
+                      <img src={cert.image} alt={`${cert.name} certificate preview`} loading="lazy" />
+                      <span>{cert.year}</span>
+                    </a>
+
+                    <div className="cert-content">
+                      <h3>{cert.name}</h3>
+                      <p><Award size={15} /> {cert.provider}</p>
+                      <a className="cert-view-link" href={cert.url} target="_blank" rel="noreferrer">
+                        View Certificate <ArrowUpRight size={16} />
+                      </a>
+                    </div>
+                  </motion.article>
+                ))}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              className="certification-arrow certification-arrow-right"
+              onClick={() => scrollCertificates(1)}
+              aria-label="Next certificates"
+            >
+              <ArrowRight />
+            </button>
           </div>
         </section>
-
         {/* EXPERIENCE */}
         <section className="section-container section-space" id="experience">
           <SectionTitle
